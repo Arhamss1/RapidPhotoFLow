@@ -1,0 +1,114 @@
+.upload-page h1 {
+  margin-bottom: var(--space-2);
+}
+
+.upload-page-content {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.upload-page-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12);
+  border: 2px dashed var(--color-gray-300);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-align: center;
+}
+
+.upload-dropzone:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-gray-50);
+}
+
+.upload-dropzone-icon {
+  width: 64px;
+  height: 64px;
+  color: var(--color-gray-400);
+  margin-bottom: var(--space-4);
+}
+
+.upload-dropzone h3 {
+  margin-bottom: var(--space-2);
+  color: var(--color-gray-900);
+}
+
+.upload-dropzone p {
+  margin-bottom: var(--space-4);
+  color: var(--color-gray-500);
+}
+
+.upload-preview h3 {
+  margin-bottom: var(--space-4);
+}
+
+.upload-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.upload-preview-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-gray-200);
+}
+
+.upload-preview-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.upload-preview-info {
+  padding: var(--space-2);
+  background-color: var(--color-gray-50);
+}
+
+.upload-preview-filename {
+  font-size: 0.75rem;
+  color: var(--color-gray-700);
+  margin-bottom: var(--space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-preview-remove {
+  font-size: 0.75rem;
+  color: var(--color-danger);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.upload-preview-remove:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .upload-page-content {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-page-sidebar {
+    order: -1;
+  }
+}
+

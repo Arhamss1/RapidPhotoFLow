@@ -1,0 +1,130 @@
+.progress-bar-container {
+  width: 100%;
+}
+
+.progress-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.progress-bar-label {
+  font-weight: 600;
+  color: var(--color-gray-900);
+  font-size: 0.875rem;
+}
+
+.progress-bar-stats {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.progress-bar-counts {
+  font-size: 0.875rem;
+  color: var(--color-gray-600);
+  font-weight: 500;
+}
+
+.progress-bar-percentage {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  transition: color var(--transition-normal);
+}
+
+.progress-bar-percentage.complete {
+  color: var(--color-success);
+}
+
+.progress-bar-track {
+  position: relative;
+  width: 100%;
+  height: 32px;
+  background-color: var(--color-gray-100);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-gray-200);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  transition: width 0.6s ease-out, background-color var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: var(--space-3);
+  position: relative;
+  border-radius: var(--radius-lg);
+}
+
+.progress-bar-fill-primary {
+  background: linear-gradient(90deg, var(--color-primary) 0%, #3b82f6 100%);
+}
+
+.progress-bar-fill-success {
+  background: linear-gradient(90deg, var(--color-success) 0%, #34d399 100%);
+}
+
+.progress-bar-fill-warning {
+  background: linear-gradient(90deg, var(--color-warning) 0%, #fbbf24 100%);
+}
+
+.progress-bar-fill.complete {
+  background: linear-gradient(90deg, var(--color-success) 0%, #34d399 100%);
+}
+
+.progress-bar-fill-text {
+  color: white;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.progress-bar-complete-message {
+  margin-top: var(--space-3);
+  text-align: center;
+  color: var(--color-success);
+  font-weight: 600;
+  font-size: 0.875rem;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animated shimmer effect for active progress */
+.progress-bar-fill:not(.complete)::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
